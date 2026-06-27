@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CozyPlanner · Welcome</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <style>
+    /* ============================================
+               CSS VARIABLES / THEME
+               ============================================ */
+    :root {
+      --cream: #fcf8f0;
+      --beige: #f5ede4;
+      --blush: #f5d9d0;
+      --baby-blue: #d4e0ed;
+      --sage: #d4dfce;
+      --lavender: #e3daea;
+      --warm-brown: #7f6e5d;
+      --dark-text: #3d352e;
+      --white: #ffffff;
+      --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.07);
+      --radius-lg: 28px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-primary: 'Nunito', sans-serif;
+      --font-secondary: 'Poppins', sans-serif;
+    }
+
+    /* ============================================
+               RESET & BASE
+               ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      color: var(--dark-text);
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ============================================
+               MAIN CONTAINER
+               ============================================ */
+    .auth-container {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 600px;
+      background: rgba(255, 248, 240, 0.35);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 235, 215, 0.3);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    /* ============================================
+               LEFT SIDE - ILLUSTRATION
+               ============================================ */
+    .auth-illustration {
+      background: linear-gradient(145deg, rgba(245, 217, 208, 0.15), rgba(212, 224, 237, 0.15));
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-illustration::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245, 217, 208, 0.1) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+    }
+
+    .auth-illustration::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(212, 224, 237, 0.1) 0%, transparent 70%);
+      bottom: -80px;
+      left: -80px;
+      border-radius: 50%;
+    }
+
+    .auth-illustration .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-illustration .big-icon {
+      font-size: 6rem;
+      display: block;
+      margin-bottom: 16px;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .auth-illustration h2 {
+      font-family: var(--font-secondary);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--dark-text);
+    }
+
+    .auth-illustration h2 span {
+      background: linear-gradient(135deg, var(--blush), #e3a8a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .auth-illustration p {
+      color: var(--warm-brown);
+      font-size: 1.05rem;
+      max-width: 360px;
+      margin: 0 auto;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .auth-illustration .quote-icon {
+      font-size: 2.5rem;
+      color: var(--blush);
+      opacity: 0.2;
+      margin-bottom: 12px;
+    }
+
+    .auth-illustration .deco-dots {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .auth-illustration .deco-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .auth-illustration .deco-dots span:nth-child(1) {
+      background: var(--blush);
+    }
+    .auth-illustration .deco-dots span:nth-child(2) {
+      background: var(--baby-blue);
+    }
+    .auth-illustration .deco-dots span:nth-child(3) {
+      background: var(--sage);
+    }
+    .auth-illustration .deco-dots span:nth-child(4) {
+      background: var(--lavender);
+    }
+
+    /* ============================================
+               RIGHT SIDE - FORM
+               ============================================ */
+    .auth-form {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(255, 248, 240, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .auth-form .form-header {
+      margin-bottom: 28px;
+    }
+
+    .auth-form .form-header h1 {
+      font-family: var(--font-secondary);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .auth-form .form-header p {
+      color: var(--warm-brown);
+      opacity: 0.7;
+      font-size: 0.95rem;
+    }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: var(--dark-text);
+      opacity: 0.8;
+    }
+
+    .form-group .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 248, 240, 0.5);
+      border: 1.5px solid rgba(255, 235, 215, 0.3);
+      border-radius: var(--radius-md);
+      transition: all 0.3s ease;
+    }
+
+    .form-group .input-wrapper:hover {
+      border-color: var(--blush);
+      background: rgba(255, 248, 240, 0.7);
+    }
+
+    .form-group .input-wrapper:focus-within {
+      border-color: var(--blush);
+      box-shadow: 0 0 0 4px rgba(245, 217, 208, 0.15);
+      background: rgba(255, 248, 240, 0.7);
+    }
+
+    .form-group .input-wrapper i {
+      padding: 0 14px;
+      color: var(--warm-brown);
+      opacity: 0.4;
+      font-size: 1rem;
+    }
+
+    .form-group .input-wrapper input {
+      width: 100%;
+      padding: 12px 14px 12px 4px;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: var(--font-primary);
+      font-size: 0.95rem;
+      color: var(--dark-text);
+    }
+
+    .form-group .input-wrapper input::placeholder {
+      color: var(--warm-brown);
+      opacity: 0.4;
+    }
+
+    .form-group .toggle-password {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--warm-brown);
+      opacity: 0.4;
+      cursor: pointer;
+      padding: 4px;
+      transition: opacity 0.2s;
+    }
+
+    .form-group .toggle-password:hover {
+      opacity: 0.8;
+    }
+
+    /* Error messages */
+    .form-group .error-message {
+      font-size: 0.78rem;
+      color: #e3a8a0;
+      margin-top: 4px;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-group .error-message.show {
+      display: flex;
+    }
+
+    /* Password strength */
+    .password-strength {
+      margin-top: 6px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .password-strength .strength-bar {
+      flex: 1;
+      height: 4px;
+      border-radius: 10px;
+      background: rgba(255, 235, 215, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .password-strength .strength-bar.active {
+      background: var(--blush);
+    }
+
+    .password-strength .strength-text {
+      font-size: 0.7rem;
+      color: var(--warm-brown);
+      opacity: 0.5;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* Form options */
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 20px;
+      font-size: 0.9rem;
+    }
+
+    .form-options label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--warm-brown);
+      opacity: 0.7;
+    }
+
+    .form-options label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blush);
+      cursor: pointer;
+    }
+
+    .form-options a {
+      color: var(--blush);
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .form-options a:hover {
+      opacity: 0.7;
+    }
+
+    /* Buttons */
+    .btn-auth {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-primary);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: var(--blush);
+      color: var(--dark-text);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-auth:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-auth:active {
+      transform: scale(0.98);
+    }
+
+    /* Social login */
+    .social-login {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .social-login p {
+      font-size: 0.85rem;
+      color: var(--warm-brown);
+      opacity: 0.5;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .social-login p::before,
+    .social-login p::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: rgba(255, 235, 215, 0.3);
+    }
+
+    .social-login p::before {
+      left: 0;
+    }
+    .social-login p::after {
+      right: 0;
+    }
+
+    .social-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .social-btn {
+      padding: 10px 20px;
+      border: 1.5px solid rgba(255, 235, 215, 0.3);
+      border-radius: var(--radius-md);
+      background: rgba(255, 248, 240, 0.3);
+      color: var(--dark-text);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-primary);
+      font-weight: 500;
+      font-size: 0.85rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .social-btn:hover {
+      background: rgba(255, 248, 240, 0.6);
+      transform: translateY(-2px);
+      border-color: var(--blush);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .social-btn i {
+      font-size: 1.2rem;
+    }
+
+    .social-btn.google i {
+      color: #db4437;
+    }
+    .social-btn.github i {
+      color: #333;
+    }
+
+    /* Switch form link */
+    .switch-form {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: var(--warm-brown);
+      opacity: 0.7;
+    }
+
+    .switch-form a {
+      color: var(--blush);
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .switch-form a:hover {
+      opacity: 0.7;
+    }
+
+    /* ============================================
+               FORM SWITCHING ANIMATIONS
+               ============================================ */
+    .form-container {
+      display: block;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    .form-container.hidden {
+      display: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================
+               RESPONSIVE
+               ============================================ */
+
+    /* Tablet */
+    @media (max-width: 992px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+      }
+
+      .auth-illustration {
+        padding: 32px 24px;
+        min-height: 200px;
+      }
+
+      .auth-illustration .big-icon {
+        font-size: 4rem;
+      }
+
+      .auth-illustration h2 {
+        font-size: 1.6rem;
+      }
+
+      .auth-illustration p {
+        font-size: 0.95rem;
+        max-width: 300px;
+      }
+
+      .auth-form {
+        padding: 32px 24px;
+      }
+
+      .auth-form .form-header h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .auth-illustration {
+        padding: 24px 16px;
+        min-height: 160px;
+      }
+
+      .auth-illustration .big-icon {
+        font-size: 3rem;
+        margin-bottom: 8px;
+      }
+
+      .auth-illustration h2 {
+        font-size: 1.2rem;
+      }
+
+      .auth-illustration p {
+        font-size: 0.85rem;
+        max-width: 240px;
+      }
+
+      .auth-illustration .deco-dots {
+        margin-top: 16px;
+      }
+
+      .auth-illustration .deco-dots span {
+        width: 8px;
+        height: 8px;
+      }
+
+      .auth-form {
+        padding: 24px 16px;
+      }
+
+      .auth-form .form-header h1 {
+        font-size: 1.4rem;
+      }
+
+      .form-group .input-wrapper input {
+        padding: 10px 12px 10px 4px;
+        font-size: 0.9rem;
+      }
+
+      .social-buttons {
+        flex-direction: column;
+      }
+
+      .form-options {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+    }
+
+    /* ============================================
+               UTILITY
+               ============================================ */
+    .mt-2 {
+      margin-top: 8px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* ============================================
+               SCROLLBAR
+               ============================================ */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--blush);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="auth-container">
+
+    <!-- ==========================================
+    LEFT SIDE - ILLUSTRATION
+    ========================================== -->
+    <div class="auth-illustration">
+      <div class="content">
+        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+        <span class="big-icon">🧸</span>
+        <h2>Welcome to <span>CozyPlanner</span></h2>
+        <p>Your gentle, pastel digital planner for calm and focused productivity.</p>
+        <div class="deco-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div style="margin-top: 20px; font-size: 0.9rem; color: var(--warm-brown); opacity: 0.5;">
+          <i class="fas fa-seedling"></i> plan gently · flourish daily
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+    RIGHT SIDE - FORMS
+    ========================================== -->
+    <div class="auth-form">
+
+      <!-- ========== LOGIN FORM ========== -->
+      <div class="form-container" id="loginForm">
+        <div class="form-header">
+          <h1>Welcome back 🌸</h1>
+          <p>Login to continue your cozy planning journey</p>
+        </div>
+
+        <form id="loginFormElement" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="loginEmail" placeholder="hello@cozyplanner.com" required />
+            </div>
+            <div class="error-message" id="loginEmailError">
+              <i class="fas fa-exclamation-circle"></i> Please enter a valid email
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6" />
+              <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="error-message" id="loginPasswordError">
+              <i class="fas fa-exclamation-circle"></i> Password must be at least 6 characters
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label>
+              <input type="checkbox" checked /> Remember me
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-auth">
+            <i class="fas fa-sign-in-alt"></i> Log In
+          </button>
+
+          <div class="social-login">
+            <p>or continue with</p>
+            <div class="social-buttons">
+              <button type="button" class="social-btn google">
+                <i class="fab fa-google"></i> Google
+              </button>
+              <button type="button" class="social-btn github">
+                <i class="fab fa-github"></i> GitHub
+              </button>
+            </div>
+          </div>
+
+          <div class="switch-form">
+            Don't have an account? <a onclick="switchForm('signup')">Sign up →</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========== SIGNUP FORM ========== -->
+      <div class="form-container hidden" id="signupForm">
+        <div class="form-header">
+          <h1>Create account 🌱</h1>
+          <p>Start your cozy productivity journey today</p>
+        </div>
+
+        <form id="signupFormElement" novalidate>
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user"></i>
+              <input type="text" id="signupName" placeholder="Emily Johnson" required minlength="2" />
+            </div>
+            <div class="error-message" id="signupNameError">
+              <i class="fas fa-exclamation-circle"></i> Please enter your full name
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="signupEmail" placeholder="hello@cozyplanner.com" required />
+            </div>
+            <div class="error-message" id="signupEmailError">
+              <i class="fas fa-exclamation-circle"></i> Please enter a valid email
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="signupPassword" placeholder="••••••••" required minlength="6" />
+              <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar" id="strengthBar1"></div>
+              <div class="strength-bar" id="strengthBar2"></div>
+              <div class="strength-bar" id="strengthBar3"></div>
+              <span class="strength-text" id="strengthText">Weak</span>
+            </div>
+            <div class="error-message" id="signupPasswordError">
+              <i class="fas fa-exclamation-circle"></i> Password must be at least 6 characters
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-check-circle"></i>
+              <input type="password" id="signupConfirm" placeholder="••••••••" required />
+            </div>
+            <div class="error-message" id="signupConfirmError">
+              <i class="fas fa-exclamation-circle"></i> Passwords do not match
+            </div>
+          </div>
+
+          <button type="submit" class="btn-auth">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+
+          <div class="social-login">
+            <p>or sign up with</p>
+            <div class="social-buttons">
+              <button type="button" class="social-btn google">
+                <i class="fab fa-google"></i> Google
+              </button>
+              <button type="button" class="social-btn github">
+                <i class="fab fa-github"></i> GitHub
+              </button>
+            </div>
+          </div>
+
+          <div class="switch-form">
+            Already have an account? <a onclick="switchForm('login')">Log in →</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+  JAVASCRIPT
+  ========================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ==========================================
+      // FORM SWITCHING
+      // ==========================================
+      window.switchForm = function(form) {
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        if (form === 'login') {
+          loginForm.classList.remove('hidden');
+          signupForm.classList.add('hidden');
+        } else {
+          loginForm.classList.add('hidden');
+          signupForm.classList.remove('hidden');
+        }
+
+        // Clear any errors when switching
+        document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+        document.querySelectorAll('.input-wrapper').forEach(el => {
+          el.style.borderColor = 'rgba(255, 235, 215, 0.3)';
+        });
+      };
+
+      // ==========================================
+      // TOGGLE PASSWORD VISIBILITY
+      // ==========================================
+      window.togglePassword = function(inputId) {
+        const input = document.getElementById(inputId);
+        const icon = input.parentElement.querySelector('.toggle-password i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.className = 'fas fa-eye-slash';
+        } else {
+          input.type = 'password';
+          icon.className = 'fas fa-eye';
+        }
+      };
+
+      // ==========================================
+      // PASSWORD STRENGTH INDICATOR
+      // ==========================================
+      const passwordInput = document.getElementById('signupPassword');
+      const strengthBars = [
+        document.getElementById('strengthBar1'),
+        document.getElementById('strengthBar2'),
+        document.getElementById('strengthBar3')
+      ];
+      const strengthText = document.getElementById('strengthText');
+
+      passwordInput.addEventListener('input', function() {
+        const val = this.value;
+        let strength = 0;
+
+        if (val.length >= 6) strength++;
+        if (val.length >= 10) strength++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val) && /\d/.test(val)) strength++;
+
+        // Reset bars
+        strengthBars.forEach(bar => {
+          bar.classList.remove('active');
+          bar.style.background = 'rgba(255, 235, 215, 0.3)';
+        });
+
+        // Set bars based on strength
+        const colors = ['#e3a8a0', '#f5cba7', '#d4dfce'];
+        const labels = ['Weak', 'Medium', 'Strong'];
+
+        for (let i = 0; i < Math.min(strength, 3); i++) {
+          strengthBars[i].classList.add('active');
+          strengthBars[i].style.background = colors[i];
+        }
+
+        strengthText.textContent = val.length === 0 ? '' : labels[Math.min(strength - 1, 2)] || 'Weak';
+        strengthText.style.color = val.length === 0 ? '' : colors[Math.min(strength - 1, 2)];
+      });
+
+      // ==========================================
+      // FORM VALIDATION
+      // ==========================================
+
+      // Helper to show error
+      function showError(inputId, errorId) {
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(errorId);
+        input.parentElement.style.borderColor = '#e3a8a0';
+        error.classList.add('show');
+      }
+
+      function clearError(inputId, errorId) {
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(errorId);
+        input.parentElement.style.borderColor = 'rgba(255, 235, 215, 0.3)';
+        error.classList.remove('show');
+      }
+
+      // Validate email
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      // ==========================================
+      // LOGIN FORM VALIDATION
+      // ==========================================
+      document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let isValid = true;
+
+        const email = document.getElementById('loginEmail');
+        const password = document.getElementById('loginPassword');
+
+        // Validate email
+        if (!isValidEmail(email.value)) {
+          showError('loginEmail', 'loginEmailError');
+          isValid = false;
+        } else {
+          clearError('loginEmail', 'loginEmailError');
+        }
+
+        // Validate password
+        if (password.value.length < 6) {
+          showError('loginPassword', 'loginPasswordError');
+          isValid = false;
+        } else {
+          clearError('loginPassword', 'loginPasswordError');
+        }
+
+        if (isValid) {
+  const btn = this.querySelector('.btn-auth');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> Welcome back! 🧸';
+    btn.style.background = 'var(--sage)';
+
+    setTimeout(() => {
+      window.location.href = "../dashboard/index.html";
+    }, 1000);
+
+  }, 1200);
+}
+      });
+
+      // ==========================================
+      // SIGNUP FORM VALIDATION
+      // ==========================================
+      document.getElementById('signupFormElement').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let isValid = true;
+
+        const name = document.getElementById('signupName');
+        const email = document.getElementById('signupEmail');
+        const password = document.getElementById('signupPassword');
+        const confirm = document.getElementById('signupConfirm');
+
+        // Validate name
+        if (name.value.trim().length < 2) {
+          showError('signupName', 'signupNameError');
+          isValid = false;
+        } else {
+          clearError('signupName', 'signupNameError');
+        }
+
+        // Validate email
+        if (!isValidEmail(email.value)) {
+          showError('signupEmail', 'signupEmailError');
+          isValid = false;
+        } else {
+          clearError('signupEmail', 'signupEmailError');
+        }
+
+        // Validate password
+        if (password.value.length < 6) {
+          showError('signupPassword', 'signupPasswordError');
+          isValid = false;
+        } else {
+          clearError('signupPassword', 'signupPasswordError');
+        }
+
+        // Validate confirm password
+        if (confirm.value !== password.value || confirm.value === '') {
+          showError('signupConfirm', 'signupConfirmError');
+          isValid = false;
+        } else {
+          clearError('signupConfirm', 'signupConfirmError');
+        }
+
+        if (isValid) {
+          const btn = this.querySelector('.btn-auth');
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+          btn.disabled = true;
+
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Account created! 🎉';
+            btn.style.background = 'var(--sage)';
+            setTimeout(() => {
+              btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+              btn.disabled = false;
+              btn.style.background = '';
+              alert('🧸 Welcome to CozyPlanner! Your account has been created.');
+              switchForm('login');
+            }, 1500);
+          }, 1200);
+        }
+      });
+
+      // ==========================================
+      // REAL-TIME VALIDATION (clear errors on input)
+      // ==========================================
+      document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', function() {
+          const errorId = this.id + 'Error';
+          const error = document.getElementById(errorId);
+          if (error) {
+            this.parentElement.style.borderColor = 'rgba(255, 235, 215, 0.3)';
+            error.classList.remove('show');
+          }
+        });
+      });
+
+      // ==========================================
+      // CONSOLE
+      // ==========================================
+      console.log('🧸 CozyPlanner Auth Pages loaded!');
+      console.log('📝 Login & Signup with validation ready.');
+
+    })();
+  </script>
+
+</body>
+</html>
